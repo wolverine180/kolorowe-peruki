@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kolorowe Peruki — sklep</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div class="brand__name">Kolorowe Peruki</div>
+          <div class="brand__tag">Prosty sklep demo (lokalnie)</div>
+        </div>
+      </div>
+
+      <button class="cart-btn" id="openCartBtn" aria-label="Otwórz koszyk">
+        🛒 Koszyk <span class="pill" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Peruki, które robią efekt ✨</h1>
+      <p>Wybierz kolor, długość i dorzuć do koszyka. To demo nie pobiera płatności — pokazuje działanie sklepu.</p>
+    </section>
+
+    <section class="controls">
+      <input id="search" class="input" type="search" placeholder="Szukaj (np. różowa, ombre, krótka)..." />
+      <select id="filterColor" class="input">
+        <option value="all">Wszystkie kolory</option>
+      </select>
+      <select id="sort" class="input">
+        <option value="featured">Sortuj: polecane</option>
+        <option value="priceAsc">Cena: rosnąco</option>
+        <option value="priceDesc">Cena: malejąco</option>
+        <option value="nameAsc">Nazwa: A–Z</option>
+      </select>
+    </section>
+
+    <section>
+      <h2 class="section-title">Produkty</h2>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <footer class="footer">
+      <p>© <span id="year"></span> Kolorowe Peruki — demo sklepu lokalnego</p>
+    </footer>
+  </main>
+
+  <!-- Koszyk (panel) -->
+  <div class="drawer-backdrop" id="backdrop" hidden></div>
+
+  <aside class="drawer" id="cartDrawer" aria-label="Koszyk" aria-hidden="true">
+    <div class="drawer__header">
+      <h3>Koszyk</h3>
+      <button class="icon-btn" id="closeCartBtn" aria-label="Zamknij">✕</button>
+    </div>
+
+    <div class="drawer__content">
+      <div id="cartItems" class="cart-items"></div>
+
+      <div class="cart-summary">
+        <div class="row">
+          <span>Suma</span>
+          <strong id="cartTotal">0,00 zł</strong>
+        </div>
+        <p class="muted small">Wysyłka: darmowa (demo)</p>
+      </div>
+
+      <form id="checkoutForm" class="checkout">
+        <h4>Checkout (demo)</h4>
+        <label class="label">
+          Imię i nazwisko
+          <input class="input" required name="name" placeholder="Jan Kowalski" />
+        </label>
+        <label class="label">
+          E-mail
+          <input class="input" required type="email" name="email" placeholder="jan@przyklad.pl" />
+        </label>
+        <label class="label">
+          Adres
+          <input class="input" required name="address" placeholder="Ulica, nr, miasto" />
+        </label>
+
+        <button class="btn" type="submit" id="placeOrderBtn">Złóż zamówienie</button>
+        <p class="muted small" id="orderMsg"></p>
+      </form>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
